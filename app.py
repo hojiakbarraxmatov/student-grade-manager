@@ -1,6 +1,6 @@
 from flask import Flask, redirect, render_template_string, request, url_for
 
-from grades import calculate_average, get_highest_grade, get_status, is_valid_grade
+from grades import calculate_average, get_highest_grade, get_status, is_valid_grade, get_lowest_grade
 
 app = Flask(__name__)
 
@@ -39,6 +39,7 @@ TEMPLATE = """
         <li>Registered students: {{ count }}</li>
         <li>Average grade: {{ "%.2f"|format(average) }}</li>
         <li>Highest grade: {{ highest }}</li>
+        <li>Lowest grade: {{ lowest }}</li>
         <li>Top student: {{ top_student if top_student else "-" }}</li>
         <li>Passed: {{ passed }}</li>
         <li>Failed: {{ failed }}</li>
@@ -87,6 +88,7 @@ def render_page(error=None):
     grades = [s["grade"] for s in students]
     rows = [dict(s, status=get_status(s["grade"])) for s in students]
     passed = sum(1 for g in grades if get_status(g) == "Passed")
+    lowest = get_lowest_grade(grades)  # New line
     return render_template_string(
         TEMPLATE,
         students=rows,
@@ -94,6 +96,7 @@ def render_page(error=None):
         count=count_students(),
         average=calculate_average(grades),
         highest=get_highest_grade(grades),
+        lowest=lowest,  # New line
         top_student=get_top_student(),
         passed=passed,
         failed=len(grades) - passed,

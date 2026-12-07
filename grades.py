@@ -24,3 +24,10 @@ def get_status(grade):
     if grade >= 60:
         return "Passed"
     return "Failed"
+
+
+def get_lowest_grade(grades):
+    """Return the lowest grade or 0 for an empty list."""
+    if not grades:
+        return 0
+    return min(grades)
