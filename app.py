@@ -65,10 +65,10 @@ TEMPLATE = """
     {% else %}
     <p>No students registered yet.</p>
     {% endif %}
+    <footer>
+        <p>Deployed automatically with Jenkins CI/CD.</p>
+    </footer>
 </body>
-<footer>
-    <p>Deployed automatically with Jenkins CI/CD.</p>
-</footer>
 </html>
 """
 
