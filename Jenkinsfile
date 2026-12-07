@@ -56,6 +56,7 @@ pipeline {
 
                     docker run -d \
                       --name $CONTAINER_NAME \
+                      --restart unless-stopped \
                       -p 127.0.0.1:5000:5000 \
                       $IMAGE_NAME:$BUILD_NUMBER
                 '''
